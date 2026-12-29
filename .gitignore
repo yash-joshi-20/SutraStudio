@@ -116,3 +116,6 @@ local-testing-assets/
 *.sqlite-journal
 
 .prisma-composer/
+
+# Local workspace path map (Do not upload to GitHub)
+/config/workspace_map.json
