@@ -107,7 +107,7 @@ function MainServiceCatalogCard({
             alt={`${main.title} — studio sample work`}
             fill
             className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           />
 
           {/* Clear sample watermark */}
@@ -516,7 +516,7 @@ export default function ServicesPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                   {visibleEntries.map((entry) => (
                     <MainServiceCatalogCard
                       key={entry.main.id}
