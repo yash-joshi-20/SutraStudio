@@ -6,11 +6,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const prismaBin = path.resolve(__dirname, '../node_modules/prisma/dist/prisma.js');
 
 const rawArgs = process.argv.slice(2);
-// If 'deploy' is called with positional 'module.ts' or './module.ts', strip it because Prisma 8 CLI expects 0 positional arguments for deploy.
+// Only strip bare positional 'module.ts' / './module.ts' when calling 'deploy',
+// never when it is the value of a flag such as '--entry module.ts'.
 const cleanArgs = [];
 for (let i = 0; i < rawArgs.length; i++) {
   const arg = rawArgs[i];
-  if ((arg === 'module.ts' || arg === './module.ts') && rawArgs.includes('deploy')) {
+  const prev = rawArgs[i - 1];
+  if (
+    (arg === 'module.ts' || arg === './module.ts') &&
+    prev !== '--entry' &&
+    rawArgs.includes('deploy')
+  ) {
     continue;
   }
   cleanArgs.push(arg);
