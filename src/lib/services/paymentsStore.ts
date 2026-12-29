@@ -416,7 +416,21 @@ export class PaymentsStore {
     // Transactional ACID sync in PostgreSQL: atomically transitions Payment and Order
     try {
       const { prisma } = await import("@/lib/prisma");
-      await prisma.$transaction(async (tx) => {
+      type PaymentVerificationTx = {
+        payment: {
+          updateMany: (args: {
+            where: { OR: Array<{ id?: string; orderId?: string }> };
+            data: { status: string };
+          }) => Promise<unknown>;
+        };
+        order: {
+          updateMany: (args: {
+            where: { id: string };
+            data: { paymentStatus: string; status: string; amountPaid: number };
+          }) => Promise<unknown>;
+        };
+      };
+      await prisma.$transaction(async (tx: PaymentVerificationTx) => {
         await tx.payment.updateMany({
           where: { OR: [{ id: payment.id }, { orderId: payment.orderId }] },
           data: {
