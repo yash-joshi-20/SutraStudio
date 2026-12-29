@@ -85,26 +85,28 @@
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-  max-width: 100vw;
-  -webkit-tap-highlight-color: transparent;
-}
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    max-width: 100vw;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-/* Zero Horizontal Overflow Enforcer on Containers */
-main, section, header, footer, nav, article {
-  max-width: 100%;
-  box-sizing: border-box;
+  /* Zero Horizontal Overflow Enforcer on Containers — kept in @layer base so Tailwind max-w-* utilities work properly */
+  main, section, header, footer, nav, article {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
 }
 
 /* Touch Device Optimization: prevent iOS input zoom by enforcing 16px on inputs */
@@ -243,12 +245,14 @@ textarea:focus-visible {
   padding-right: max(env(safe-area-inset-right, 0px), 0px);
 }
 
-/* Cap Ultra-Wide Content Width to 1440px and prevent horizontal blowout */
-.app-container-cap {
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
+@layer components {
+  /* Unified responsive content container (matches max-w-7xl / 1280px across the entire site) */
+  .app-container-cap {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
 }
 
 /* Native Mobile Bottom Sheet Utilities */

@@ -516,7 +516,7 @@ export default function ServicesPage() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 lg:gap-6 items-stretch">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
                   {visibleEntries.map((entry) => (
                     <MainServiceCatalogCard
                       key={entry.main.id}
